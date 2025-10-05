@@ -24,10 +24,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+
+
 
 import static il.cshaifasweng.OCSFMediatorExample.client.Client.userAtt;
 
 public class MonthlyReportViewController {
+
+    @FXML
+    private TableView<Integer> DaysTable;
 
     @FXML
     private Button prevMonthsButton;
@@ -156,6 +162,9 @@ public class MonthlyReportViewController {
             TableView.getColumns().clear();
             complaintsHistogram.getData().clear();
             currentReportList = null;
+            DaysTable.getItems().clear();
+            DaysTable.getColumns().clear();
+
 
             message = wantedRestaurant + ";" + monthLabel.getText() + ";" + yearLabel.getText();
             Client client = Client.getClient();
@@ -241,7 +250,54 @@ public class MonthlyReportViewController {
             yAxis.setMinorTickCount(0);    // no minor ticks
 
             listChoice(null);
+            refreshDaysTableWithTotals();
         });
+    }
+
+
+    private void refreshDaysTableWithTotals() {
+        if (currentReportList == null || currentReportList.isEmpty()) {
+            DaysTable.getItems().clear();
+            DaysTable.getColumns().clear();
+            return;
+        }
+
+        // Accumulate totalCustomers per day (handles 1 or many restaurants)
+        Map<Integer, Integer> totalsByDay = new HashMap<>();
+        for (DailyReport report : currentReportList) {
+            int dayOfMonth = report.getDay().toLocalDate().getDayOfMonth();
+            totalsByDay.merge(dayOfMonth, report.getTotalCustomers(), Integer::sum);
+        }
+
+        // Determine last day to show (full month, or up to today if it’s the current month)
+        LocalDate reportMonth = currentReportList.get(0).getDay().toLocalDate();
+        LocalDate today = LocalDate.now();
+        int lastDayInTable = (reportMonth.getYear() == today.getYear() && reportMonth.getMonth() == today.getMonth())
+                ? today.getDayOfMonth()
+                : reportMonth.lengthOfMonth();
+
+        // Build the day items 1..lastDayInTable
+        ObservableList<Integer> dayNumbers = FXCollections.observableArrayList();
+        for (int d = 1; d <= lastDayInTable; d++) dayNumbers.add(d);
+
+        // Rebuild columns every time to avoid null refs when FXML predefines columns
+        DaysTable.getColumns().clear();
+
+        TableColumn<Integer, Integer> dayCol = new TableColumn<>("Day");
+        dayCol.setCellValueFactory(cell ->
+                new ReadOnlyObjectWrapper<>(cell.getValue()));
+
+        TableColumn<Integer, Integer> totalCol = new TableColumn<>("Total Customers");
+        totalCol.setCellValueFactory(cell -> {
+            Integer day = cell.getValue();
+            Integer total = totalsByDay.getOrDefault(day, 0);
+            return new ReadOnlyObjectWrapper<>(total);
+        });
+
+        DaysTable.getColumns().addAll(dayCol, totalCol);
+        DaysTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
+        DaysTable.getItems().setAll(dayNumbers);
     }
 
 

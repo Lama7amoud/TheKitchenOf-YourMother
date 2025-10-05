@@ -32,7 +32,7 @@
       </children>
    </Pane>
 
-    <HBox prefHeight="75.0" prefWidth="871.0" spacing="20">
+    <HBox prefHeight="111.0" prefWidth="871.0" spacing="20">
         <VBox>
             <Label style="-fx-font-weight: bold;" text="Total Customers Served:" textFill="#ffa100">
             <font>
@@ -48,6 +48,12 @@
          </Label>
             <Label fx:id="deliveryOrdersLabel" text="0" />
         </VBox>
+      <TableView fx:id="DaysTable" prefHeight="61.0" prefWidth="257.0">
+        <columns>
+          <TableColumn prefWidth="75.0" text="C1" />
+          <TableColumn prefWidth="75.0" text="C2" />
+        </columns>
+      </TableView>
     </HBox>
    <AnchorPane prefHeight="72.0" prefWidth="866.0">
       <children>
@@ -56,10 +62,10 @@
                 <Label layoutX="112.0" layoutY="16.0" style="-fx-font-size: 16px; -fx-padding: 10 0 0 0; -fx-font-weight: bold;" text="Number Of Complaints Submitted " textFill="#ffa100" />
       </children>
    </AnchorPane>
-   <AnchorPane prefHeight="410.0" prefWidth="867.0">
+   <AnchorPane prefHeight="380.0" prefWidth="871.0">
       <children>
       
-          <BarChart fx:id="complaintsHistogram" barGap="10" categoryGap="20" layoutX="7.0" layoutY="4.0" prefHeight="400.0" prefWidth="431.0" title="Total Complaints">
+          <BarChart fx:id="complaintsHistogram" barGap="10" categoryGap="20" layoutX="7.0" layoutY="26.0" prefHeight="378.0" prefWidth="431.0" title="Total Complaints">
               <xAxis>
                   <CategoryAxis />
               </xAxis>
@@ -67,7 +73,7 @@
                   <NumberAxis label="Count" prefHeight="362.0" prefWidth="49.0" />
               </yAxis>
           </BarChart>
-         <TableView fx:id="TableView" layoutX="440.0" prefHeight="407.0" prefWidth="431.0">
+         <TableView fx:id="TableView" layoutX="440.0" layoutY="29.0" prefHeight="378.0" prefWidth="431.0">
            <columns>
              <TableColumn prefWidth="75.0" text="C1" />
              <TableColumn prefWidth="75.0" text="C2" />

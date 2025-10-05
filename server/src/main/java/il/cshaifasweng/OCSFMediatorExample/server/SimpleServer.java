@@ -252,6 +252,8 @@ public class SimpleServer extends AbstractServer {
 						r.setPayed(false);
 						DataManager.updateReservation(r);
 						client.sendToClient("order_cancellation_debt;" + fee + ";" + idNumber);
+						EmailSender.sendEmail( r.getEmail(), "Order cancellation" ,"Hello " + r.getName() + ", Order "  + r.getId() + " cancelled successfully" +
+								", you will be charged " + fee + " shekels for the order cancellation");
 						sendToAllClients("Monthly report updated");
 					}
 				} else {
