@@ -43,7 +43,7 @@ public class App extends Application {
         Parent root = loadFXML(pageName);
         scene = new Scene(root);
         appStage.setScene(scene);
-        appStage.setResizable(false);
+        appStage.setResizable(true);
         appStage.show();
     }
 
